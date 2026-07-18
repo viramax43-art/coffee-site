@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зёрна — кофейни и обжарка</title>
+<meta name="description" content="Сеть кофеен с собственной обжаркой. Магазин зернового и молотого кофе с доставкой, предзаказ напитков навынос, программа лояльности.">
+
+<!-- ============================================================
+     НАСТРОЙКА:
+     1. TG_USERNAME — в <script> внизу (без @).
+     2. Название/товары/цены/кофейни/адреса — блоки ЗАМЕНИТЬ.
+     ЭТО ЛЕНДИНГ. Магазин, корзина и предзаказ работают на клиенте:
+     заявка собирается и уходит в Telegram. Онлайн-оплата, эквайринг,
+     доставка СДЭК, личный кабинет, бонусы, 1С, админка из ТЗ —
+     отдельный бэкенд/e-commerce, в статику не входит.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --kraft:#E7DECD;
+  --card:#F5F0E5;
+  --card-2:#FBF8F1;
+  --espresso:#2A1C13;
+  --espresso-2:#402B1C;
+  --caramel:#B5712A;
+  --muted:#7A6A57;
+  --line:#D6CBB4;
+  --line-d:#523c2a;
+  --cream:#EFE7D6;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kraft);color:var(--espresso);font-family:"Manrope",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+.dsp{font-family:"Unbounded",sans-serif;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);font-weight:700}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:14px 24px;border-radius:12px;border:0;cursor:pointer;background:var(--espresso);color:var(--cream);transition:transform .13s ease,background .13s ease}
+.btn:hover{transform:translateY(-2px);background:var(--espresso-2)}
+.btn-line{background:transparent;color:var(--espresso);border:2px solid var(--espresso)}
+.btn-line:hover{background:var(--espresso);color:var(--cream);transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.btn-caramel{background:var(--caramel)}.btn-caramel:hover{background:#a0631f}
+
+/* Шапка */
+header{position:sticky;top:0;z-index:50;background:rgba(231,222,205,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:66px}
+.logo{font-family:"Unbounded",sans-serif;font-weight:800;font-size:22px;display:flex;align-items:center;gap:9px}
+.logo svg{width:26px;height:26px;fill:var(--espresso)}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:600;color:var(--muted);font-size:15px}
+.nav ul a:hover{color:var(--espresso)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;background:transparent;border:0;cursor:pointer;padding:8px}
+.cart-btn svg{width:26px;height:26px;fill:none;stroke:var(--espresso);stroke-width:2}
+.cart-btn .badge{position:absolute;top:-2px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--caramel);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+@media(max-width:960px){.nav ul{display:none}}
+
+/* Hero */
+.hero{padding:56px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,60px)}
+.hero .sub{font-size:18px;color:var(--muted);max-width:440px;margin:22px 0 28px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.hero-facts{display:flex;gap:24px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.hero-facts span{display:flex;align-items:center;gap:8px}
+.hero-facts b{width:9px;height:9px;border-radius:50%;background:var(--caramel);display:inline-block}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:360px}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero-art{order:-1}.hero-art svg{max-width:260px}}
+
+/* Полоса о обжарке */
+.band{background:var(--espresso);color:var(--cream)}
+.band-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.band-grid div{padding:28px 22px;border-right:1px solid var(--line-d)}
+.band-grid div:last-child{border-right:0}
+.band-grid b{font-family:"Unbounded",sans-serif;font-size:26px;display:block;color:var(--caramel)}
+.band-grid span{font-size:13px;color:#B7A88F}
+@media(max-width:760px){.band-grid{grid-template-columns:1fr 1fr}.band-grid div:nth-child(2n){border-right:0}.band-grid div{border-bottom:1px solid var(--line-d)}}
+
+/* Секции */
+section{padding:60px 0;border-top:1px solid var(--line)}
+.sec-head{max-width:640px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:17px}
+
+/* Кофейни */
+.shops{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.shop h3{font-size:19px;margin-bottom:6px}
+.shop p{color:var(--muted);font-size:14px;margin-bottom:4px}
+.load{margin-top:14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.load .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.load .bar i{display:block;height:100%;border-radius:3px}
+.load.low i{width:35%;background:#5a8a4c}.load.low{color:#5a8a4c}
+.load.mid i{width:65%;background:var(--caramel)}.load.mid{color:var(--caramel)}
+.load.high i{width:90%;background:#b4472e}.load.high{color:#b4472e}
+@media(max-width:860px){.shops{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.shops{grid-template-columns:1fr}}
+
+/* Магазин */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.frow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.frow .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;width:96px}
+.chip{font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card-2);cursor:pointer;transition:all .12s ease}
+.chip:hover{border-color:var(--espresso)}
+.chip.on{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:var(--card-2);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column}
+.product .region{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.product h3{font-size:20px;margin:6px 0 10px}
+.roast{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.roast .dots{display:flex;gap:3px}
+.roast .dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--espresso)}
+.roast .dots i.f{background:var(--espresso)}
+.notes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.notes span{font-size:12px;background:var(--kraft);border:1px solid var(--line);padding:3px 10px;border-radius:8px;color:var(--espresso)}
+.product select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-family:inherit;font-size:14px;margin-bottom:14px}
+.product select:focus{outline:none;border-color:var(--caramel)}
+.product .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.product .price{font-family:"Unbounded",sans-serif;font-weight:700;font-size:20px}
+.product .price span{font-size:12px;color:var(--muted);font-family:"Manrope",sans-serif;font-weight:500}
+.empty-msg{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;display:none}
+@media(max-width:860px){.products{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.products{grid-template-columns:1fr}}
+
+/* Предзаказ */
+.pre{background:var(--espresso);color:var(--cream);border-radius:22px;padding:8px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.pre-l{padding:38px}
+.pre-l h2{color:var(--cream);font-size:clamp(26px,3.6vw,38px)}
+.pre-l p{color:#C3B6A0;margin-top:14px;max-width:340px}
+.pre-form{background:var(--card-2);border-radius:16px;padding:30px}
+.pre-form label{display:block;font-weight:700;font-size:13px;color:var(--muted);margin-bottom:6px}
+.pre-form select,.pre-form input{width:100%;padding:12px 14px;margin-bottom:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-family:inherit;font-size:15px}
+.pre-form select:focus,.pre-form input:focus{outline:none;border-color:var(--caramel)}
+.pre-form .btn{width:100%;justify-content:center}
+@media(max-width:820px){.pre{grid-template-columns:1fr}.pre-l{padding:30px}}
+
+/* Лояльность */
+.loyal{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:38px}
+.loyal h2{font-size:clamp(24px,3.4vw,34px)}
+.loyal p{color:var(--muted);margin:14px 0 0}
+.loyal-perks{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.loyal-perks div{display:flex;align-items:center;gap:10px;font-weight:600}
+.loyal-perks b{width:26px;height:26px;border-radius:8px;background:var(--kraft);color:var(--caramel);display:flex;align-items:center;justify-content:center;font-family:"Unbounded",sans-serif;font-size:13px;flex:none}
+.loyal-form input{width:100%;padding:13px 14px;margin-bottom:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card-2);font-family:inherit;font-size:15px}
+.loyal-form input:focus{outline:none;border-color:var(--caramel)}
+.loyal-form .btn{width:100%;justify-content:center}
+@media(max-width:820px){.loyal{grid-template-columns:1fr;gap:28px}}
+
+footer{background:var(--espresso);color:#B7A88F;padding:32px 0;margin-top:60px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
+.foot .logo{color:var(--cream)}.foot .logo svg{fill:var(--cream)}
+.foot a:hover{color:var(--cream)}
+
+/* Корзина-панель */
+.overlay{position:fixed;inset:0;background:rgba(42,28,19,.4);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:90vw;background:var(--kraft);z-index:90;transform:translateX(100%);transition:transform .24s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:translateX(0)}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:22px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{font-family:"Unbounded",sans-serif;font-size:18px}
+.drawer .close{background:transparent;border:0;font-size:24px;cursor:pointer;color:var(--muted);line-height:1}
+.drawer .items{flex:1;overflow:auto;padding:12px 22px}
+.ci{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci .n{flex:1;font-size:14px;font-weight:600}
+.ci .qty{display:flex;align-items:center;gap:8px}
+.ci .qty button{width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line);background:var(--card-2);cursor:pointer;font-weight:700}
+.ci .pr{font-family:"Unbounded",sans-serif;font-size:14px;min-width:70px;text-align:right}
+.drawer .empty{color:var(--muted);text-align:center;padding:40px 0}
+.drawer .df{padding:22px;border-top:1px solid var(--line)}
+.drawer .total{display:flex;justify-content:space-between;font-family:"Unbounded",sans-serif;font-size:18px;margin-bottom:16px}
+.drawer .df .btn{width:100%;justify-content:center}
+.drawer .clear{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:13px;margin-top:12px;width:100%}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;display:none;width:56px;height:56px;border-radius:50%;background:var(--espresso);align-items:center;justify-content:center}
+.fab svg{width:26px;height:26px;fill:var(--cream)}
+@media(max-width:960px){.fab{display:flex}}
+
+:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <!-- ЗАМЕНИТЬ: название -->
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 6 4 6 8s-2 10-6 10-6-6-6-10 2-8 6-8z"/><path d="M9 6c2 3 2 9 0 15M15 6c-2 3-2 9 0 15" stroke="var(--kraft)" stroke-width="1.4" fill="none"/></svg>Зёрна</div>
+    <nav><ul>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#shops">Кофейни</a></li>
+      <li><a href="#shop">Магазин</a></li>
+      <li><a href="#preorder">Предзаказ</a></li>
+      <li><a href="#loyal">Лояльность</a></li>
+    </ul></nav>
+    <div class="right">
+      <button class="cart-btn" onclick="openCart()" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M4 4h2l2.5 12h10L21 8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="badge" id="cart-count" style="display:none">0</span>
+      </button>
+      <a class="btn btn-sm" href="#preorder">Предзаказ</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Своя обжарка · 4 кофейни в городе</div>
+      <h1 class="dsp" style="margin-top:14px">Кофе, обжаренный на этой неделе</h1>
+      <p class="sub">Обжариваем зерно небольшими партиями и варим его в своих кофейнях. Забирайте навынос по предзаказу или заказывайте зерно домой.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#shop">В магазин зерна</a>
+        <a class="btn-line btn" href="#preorder">Предзаказ навынос</a>
+      </div>
+      <div class="hero-facts">
+        <span><b></b> Обжарка каждую неделю</span>
+        <span><b></b> Доставка по стране</span>
+        <span><b></b> Помол под ваш способ</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <!-- крафт-пакет кофе (не фото) -->
+      <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пакет кофе">
+        <path d="M50 70 L190 70 L182 288 Q120 300 58 288 Z" fill="#C9A66B"/>
+        <path d="M50 70 L190 70 L188 96 L52 96 Z" fill="#B08A4E"/>
+        <path d="M70 40 Q120 26 170 40 L190 70 L50 70 Z" fill="#D9BC85"/>
+        <rect x="78" y="128" width="84" height="110" rx="6" fill="#F5F0E5"/>
+        <text x="120" y="158" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="20" font-weight="800" fill="#2A1C13">ЗЁРНА</text>
+        <line x1="92" y1="172" x2="148" y2="172" stroke="#D6CBB4" stroke-width="2"/>
+        <text x="120" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#7A6A57">Эфиопия · Иргачефф</text>
+        <text x="120" y="210" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#7A6A57">светлая обжарка · 250 г</text>
+        <g transform="translate(104 222)"><circle cx="0" cy="0" r="4" fill="#2A1C13"/><circle cx="11" cy="0" r="4" fill="none" stroke="#2A1C13" stroke-width="1.5"/><circle cx="22" cy="0" r="4" fill="none" stroke="#2A1C13" stroke-width="1.5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ЦИФРЫ -->
+<div class="band">
+  <div class="wrap band-grid">
+    <div><b>4</b><span>кофейни, скоро 8</span></div>
+    <div><b>12+</b><span>сортов зерна</span></div>
+    <div><b>7 дней</b><span>от обжарки до чашки</span></div>
+    <div><b>1–3 дня</b><span>доставка по городу</span></div>
+  </div>
+</div>
+
+<!-- О КОМПАНИИ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="dsp">Всё начинается с зерна</h2><p>Мы сами выбираем зелёное зерно у проверенных фермеров, обжариваем его на ростере в городе и пускаем в дело, пока оно свежее. Никаких складов на полгода.</p></div>
+    <div class="shops" style="grid-template-columns:repeat(3,1fr)">
+      <div class="shop"><h3>Выбираем зерно</h3><p>Работаем напрямую с фермами Африки, Латинской Америки и Азии. Пробуем каждую партию до закупки.</p></div>
+      <div class="shop"><h3>Обжариваем сами</h3><p>Небольшие партии на собственном ростере. Под каждый сорт — свой профиль обжарки.</p></div>
+      <div class="shop"><h3>Варим свежим</h3><p>В кофейни зерно попадает в течение недели после обжарки. Так вкус раскрывается полностью.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- КОФЕЙНИ -->
+<section id="shops">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="dsp">Наши кофейни</h2><p>Четыре точки в городе. Загруженность обновляется, чтобы вы не стояли в очереди.</p></div>
+    <!-- ЗАМЕНИТЬ адреса и загруженность -->
+    <div class="shops">
+      <div class="shop"><h3>на Тверской, 10</h3><p>Пн–Вс 08:00 — 22:00</p><p>центр, у метро</p><div class="load low"><span>Свободно</span><div class="bar"><i></i></div></div></div>
+      <div class="shop"><h3>на Парковой, 3</h3><p>Пн–Вс 07:30 — 21:00</p><p>деловой квартал</p><div class="load mid"><span>Средне</span><div class="bar"><i></i></div></div></div>
+      <div class="shop"><h3>на Садовой, 28</h3><p>Пн–Вс 08:00 — 23:00</p><p>у парка</p><div class="load high"><span>Много гостей</span><div class="bar"><i></i></div></div></div>
+      <div class="shop"><h3>на Ленина, 5</h3><p>Пн–Вс 08:00 — 22:00</p><p>рядом с вокзалом</p><div class="load low"><span>Свободно</span><div class="bar"><i></i></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- МАГАЗИН -->
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="dsp">Магазин зерна</h2><p>Свежая обжарка с доставкой. Подберите помол под вашу кофеварку.</p></div>
+
+    <div class="filters">
+      <div class="frow"><span class="lbl">Обжарка</span>
+        <button class="chip on" data-g="roast" data-v="all">Любая</button>
+        <button class="chip" data-g="roast" data-v="light">Светлая</button>
+        <button class="chip" data-g="roast" data-v="medium">Средняя</button>
+        <button class="chip" data-g="roast" data-v="dark">Тёмная</button>
+      </div>
+      <div class="frow"><span class="lbl">Регион</span>
+        <button class="chip on" data-g="region" data-v="all">Все</button>
+        <button class="chip" data-g="region" data-v="africa">Африка</button>
+        <button class="chip" data-g="region" data-v="latam">Латинская Америка</button>
+        <button class="chip" data-g="region" data-v="asia">Азия</button>
+      </div>
+      <div class="frow"><span class="lbl">Профиль</span>
+        <button class="chip on" data-g="profile" data-v="all">Любой</button>
+        <button class="chip" data-g="profile" data-v="berry">Ягодный</button>
+        <button class="chip" data-g="profile" data-v="choco">Шоколадный</button>
+        <button class="chip" data-g="profile" data-v="nut">Ореховый</button>
+      </div>
+    </div>
+
+    <!-- ЗАМЕНИТЬ товары и цены -->
+    <div class="products" id="products">
+      <div class="product" data-roast="light" data-region="africa" data-profile="berry" data-name="Эфиопия Иргачефф" data-price="890">
+        <div class="region">Африка · Эфиопия</div><h3>Иргачефф</h3>
+        <div class="roast"><div class="dots"><i class="f"></i><i></i><i></i></div> Светлая обжарка</div>
+        <div class="notes"><span>Ягоды</span><span>Жасмин</span><span>Цитрус</span></div>
+        <select><option>Зерно</option><option>Эспрессо</option><option>Гейзер</option><option>Фильтр</option><option>Турка</option><option>Френч-пресс</option></select>
+        <div class="foot"><div class="price">890 ₽ <span>/250 г</span></div><button class="btn btn-sm btn-caramel" onclick="addToCart(this)">В корзину</button></div>
+      </div>
+      <div class="product" data-roast="medium" data-region="latam" data-profile="choco" data-name="Колумбия Супремо" data-price="790">
+        <div class="region">Латинская Америка · Колумбия</div><h3>Супремо</h3>
+        <div class="roast"><div class="dots"><i class="f"></i><i class="f"></i><i></i></div> Средняя обжарка</div>
+        <div class="notes"><span>Шоколад</span><span>Карамель</span><span>Орех</span></div>
+        <select><option>Зерно</option><option>Эспрессо</option><option>Гейзер</option><option>Фильтр</option><option>Турка</option><option>Френч-пресс</option></select>
+        <div class="foot"><div class="price">790 ₽ <span>/250 г</span></div><button class="btn btn-sm btn-caramel" onclick="addToCart(this)">В корзину</button></div>
+      </div>
+      <div class="product" data-roast="dark" data-region="latam" data-profile="nut" data-name="Бразилия Сантос" data-price="690">
+        <div class="region">Латинская Америка · Бразилия</div><h3>Сантос</h3>
+        <div class="roast"><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></div> Тёмная обжарка</div>
+        <div class="notes"><span>Орех</span><span>Какао</span><span>Плотное тело</span></div>
+        <select><option>Зерно</option><option>Эспрессо</option><option>Гейзер</option><option>Фильтр</option><option>Турка</option><option>Френч-пресс</option></select>
+        <div class="foot"><div class="price">690 ₽ <span>/250 г</span></div><button class="btn btn-sm btn-caramel" onclick="addToCart(this)">В корзину</button></div>
+      </div>
+      <div class="product" data-roast="medium" data-region="africa" data-profile="berry" data-name="Кения АА" data-price="950">
+        <div class="region">Африка · Кения</div><h3>Кения АА</h3>
+        <div class="roast"><div class="dots"><i class="f"></i><i class="f"></i><i></i></div> Средняя обжарка</div>
+        <div class="notes"><span>Чёрная смородина</span><span>Цитрус</span></div>
+        <select><option>Зерно</option><option>Эспрессо</option><option>Гейзер</option><option>Фильтр</option><option>Турка</option><option>Френч-пресс</option></select>
+        <div class="foot"><div class="price">950 ₽ <span>/250 г</span></div><button class="btn btn-sm btn-caramel" onclick="addToCart(this)">В корзину</button></div>
+      </div>
+      <div class="product" data-roast="medium" data-region="latam" data-profile="choco" data-name="Гватемала Антигуа" data-price="820">
+        <div class="region">Латинская Америка · Гватемала</div><h3>Антигуа</h3>
+        <div class="roast"><div class="dots"><i class="f"></i><i class="f"></i><i></i></div> Средняя обжарка</div>
+        <div class="notes"><span>Шоколад</span><span>Специи</span></div>
+        <select><option>Зерно</option><option>Эспрессо</option><option>Гейзер</option><option>Фильтр</option><option>Турка</option><option>Френч-пресс</option></select>
+        <div class="foot"><div class="price">820 ₽ <span>/250 г</span></div><button class="btn btn-sm btn-caramel" onclick="addToCart(this)">В корзину</button></div>
+      </div>
+      <div class="product" data-roast="dark" data-region="asia" data-profile="choco" data-name="Индонезия Суматра" data-price="780">
+        <div class="region">Азия · Индонезия</div><h3>Суматра</h3>
+        <div class="roast"><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></div> Тёмная обжарка</div>
+        <div class="notes"><span>Какао</span><span>Пряности</span><span>Земляной</span></div>
+        <select><option>Зерно</option><option>Эспрессо</option><option>Гейзер</option><option>Фильтр</option><option>Турка</option><option>Френч-пресс</option></select>
+        <div class="foot"><div class="price">780 ₽ <span>/250 г</span></div><button class="btn btn-sm btn-caramel" onclick="addToCart(this)">В корзину</button></div>
+      </div>
+      <div class="empty-msg" id="empty-msg">По этим фильтрам ничего нет. Сбросьте фильтры или напишите нам — подскажем сорт.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРЕДЗАКАЗ -->
+<section id="preorder">
+  <div class="wrap">
+    <div class="pre">
+      <div class="pre-l">
+        <div class="eyebrow" style="color:var(--caramel)">Навынос без очереди</div>
+        <h2 class="dsp" style="margin-top:12px">Предзаказ напитка</h2>
+        <p>Выберите кофейню, напиток и время — заберёте готовый кофе, не стоя в очереди.</p>
+      </div>
+      <div class="pre-form">
+        <label for="p-shop">Кофейня</label>
+        <select id="p-shop"></select>
+        <label for="p-drink">Напиток</label>
+        <select id="p-drink"></select>
+        <label for="p-time">Ко времени</label>
+        <input id="p-time" type="time">
+        <button class="btn btn-caramel" type="button" onclick="sendPreorder()">Оформить предзаказ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЛОЯЛЬНОСТЬ -->
+<section id="loyal">
+  <div class="wrap">
+    <div class="loyal">
+      <div>
+        <div class="eyebrow">Программа лояльности</div>
+        <h2 class="dsp" style="margin-top:12px">Каждая чашка приближает бесплатную</h2>
+        <p>Копите бонусы за напитки и покупки зерна, получайте ранний доступ к новым обжаркам.</p>
+        <div class="loyal-perks">
+          <div><b>%</b> Возврат бонусами с каждой покупки</div>
+          <div><b>7</b> Седьмой кофе в подарок</div>
+          <div><b>★</b> Новые сорта раньше всех</div>
+        </div>
+      </div>
+      <div class="loyal-form">
+        <input id="l-name" type="text" placeholder="Имя">
+        <input id="l-contact" type="text" placeholder="Телефон или email">
+        <button class="btn" type="button" onclick="sendLoyal()">Вступить в программу</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:18px"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 6 4 6 8s-2 10-6 10-6-6-6-10 2-8 6-8z"/></svg>Зёрна</div>
+    <div>© <span id="year"></span> Кофейни «Зёрна». Своя обжарка.</div>
+    <div><a id="tg-foot" href="#" target="_blank" rel="noopener">Telegram</a></div>
+  </div>
+</footer>
+
+<!-- КОРЗИНА -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer" aria-label="Корзина">
+  <div class="dh"><h3>Корзина</h3><button class="close" onclick="closeCart()" aria-label="Закрыть">×</button></div>
+  <div class="items" id="cart-items"><div class="empty">Пока пусто. Добавьте зерно из магазина.</div></div>
+  <div class="df">
+    <div class="total"><span>Итого</span><span id="cart-total">0 ₽</span></div>
+    <button class="btn" onclick="checkout()">Оформить в Telegram</button>
+    <button class="clear" onclick="clearCart()">Очистить корзину</button>
+  </div>
+</div>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+  <svg viewBox="0 0 24 24"><path d="M9.8 15.6 9.6 19c.3 0 .5-.1.6-.3l1.6-1.5 3.3 2.4c.6.3 1 .1 1.2-.6l2.2-10.3c.2-.9-.3-1.2-.9-1L4.3 12.1c-.9.3-.9.8-.2 1l3.7 1.1 8.5-5.4c.4-.2.8-.1.5.2z"/></svg>
+</a>
+
+<!-- SEO: микроразметка (ТЗ п.9) -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Зёрна","description":"Сеть кофеен с собственной обжаркой и магазином кофе"}
+</script>
+
+<script>
+/* ==== ОБЯЗАТЕЛЬНАЯ НАСТРОЙКА ==== */
+const TG_USERNAME = "your_username"; // без @
+/* ================================ */
+
+const tg="https://t.me/"+TG_USERNAME;
+["tg-foot","fab"].forEach(id=>{const e=document.getElementById(id); if(e) e.href=tg;});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* фильтры магазина */
+const F={roast:"all",region:"all",profile:"all"};
+document.querySelectorAll(".chip").forEach(ch=>{
+  ch.addEventListener("click",()=>{
+    const g=ch.dataset.g;
+    document.querySelectorAll('.chip[data-g="'+g+'"]').forEach(c=>c.classList.remove("on"));
+    ch.classList.add("on");F[g]=ch.dataset.v;applyFilter();
+  });
+});
+function applyFilter(){
+  let n=0;
+  document.querySelectorAll(".product").forEach(p=>{
+    const ok=(F.roast==="all"||p.dataset.roast===F.roast)&&(F.region==="all"||p.dataset.region===F.region)&&(F.profile==="all"||p.dataset.profile===F.profile);
+    p.style.display=ok?"flex":"none";if(ok)n++;
+  });
+  document.getElementById("empty-msg").style.display=n?"none":"block";
+}
+
+/* корзина */
+let cart={};
+function addToCart(btn){
+  const p=btn.closest(".product");
+  const grind=p.querySelector("select").value;
+  const key=p.dataset.name+" ("+grind+")";
+  if(!cart[key]) cart[key]={price:+p.dataset.price,qty:0};
+  cart[key].qty++;renderCart();openCart();
+}
+function changeQty(key,d){
+  if(!cart[key])return;cart[key].qty+=d;if(cart[key].qty<=0)delete cart[key];renderCart();
+}
+function clearCart(){cart={};renderCart();}
+function renderCart(){
+  const items=document.getElementById("cart-items");
+  const keys=Object.keys(cart);let total=0,count=0;
+  if(!keys.length){items.innerHTML='<div class="empty">Пока пусто. Добавьте зерно из магазина.</div>';}
+  else{
+    items.innerHTML="";
+    keys.forEach(k=>{
+      const it=cart[k];total+=it.price*it.qty;count+=it.qty;
+      const row=document.createElement("div");row.className="ci";
+      row.innerHTML='<div class="n">'+k+'</div><div class="qty"><button onclick="changeQty(\''+k.replace(/'/g,"\\'")+'\',-1)">−</button><span>'+it.qty+'</span><button onclick="changeQty(\''+k.replace(/'/g,"\\'")+'\',1)">+</button></div><div class="pr">'+(it.price*it.qty).toLocaleString("ru-RU")+' ₽</div>';
+      items.appendChild(row);
+    });
+  }
+  document.getElementById("cart-total").textContent=total.toLocaleString("ru-RU")+" ₽";
+  const b=document.getElementById("cart-count");
+  b.textContent=count;b.style.display=count?"flex":"none";
+}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("open");}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("open");}
+function checkout(){
+  const keys=Object.keys(cart);
+  if(!keys.length){return;}
+  let total=0,m="Здравствуйте! Хочу заказать зерно:";
+  keys.forEach(k=>{const it=cart[k];total+=it.price*it.qty;m+="\n• "+k+" × "+it.qty+" = "+(it.price*it.qty)+" ₽";});
+  m+="\nИтого: "+total+" ₽";
+  window.open(tg+"?text="+encodeURIComponent(m),"_blank");
+}
+
+/* предзаказ */
+const SHOPS=["на Тверской, 10","на Парковой, 3","на Садовой, 28","на Ленина, 5"];
+const DRINKS=["Эспрессо","Американо","Капучино","Латте","Флэт-уайт","Раф","Фильтр-кофе","Какао"];
+function fill(id,arr){const s=document.getElementById(id);arr.forEach(x=>s.add(new Option(x,x)));}
+fill("p-shop",SHOPS);fill("p-drink",DRINKS);
+function sendPreorder(){
+  const shop=document.getElementById("p-shop").value;
+  const drink=document.getElementById("p-drink").value;
+  const time=document.getElementById("p-time").value;
+  let m="Здравствуйте! Предзаказ навынос.";
+  m+="\nКофейня: "+shop;
+  m+="\nНапиток: "+drink;
+  if(time) m+="\nКо времени: "+time;
+  window.open(tg+"?text="+encodeURIComponent(m),"_blank");
+}
+
+/* лояльность */
+function sendLoyal(){
+  const name=document.getElementById("l-name").value.trim();
+  const c=document.getElementById("l-contact").value.trim();
+  let m="Здравствуйте! Хочу вступить в программу лояльности.";
+  if(name) m+="\nИмя: "+name;
+  if(c)    m+="\nКонтакт: "+c;
+  window.open(tg+"?text="+encodeURIComponent(m),"_blank");
+}
+</script>
+</body>
+</html>
